@@ -29,8 +29,9 @@ li.done button.mk{background:var(--teal);color:#fff;border-color:var(--teal)}
 #reset{background:none;border:0;color:var(--ink2);text-decoration:underline;font:inherit;font-size:14px;padding:10px 0}
 </style></head><body><main>
 <div id="top10"></div>
+<div id="top2"></div>
 <h1>قائمة المراسلة: ٩٨ عميل</h1>
-<p class="hint"><a href="#cairo">عيادات القاهرة ↓</a> &nbsp;·&nbsp; <a href="#cairolounge">صالات القاهرة والجيزة ↓</a></p>
+<p class="hint"><a href="#cairo">عيادات القاهرة ↓</a> &nbsp;·&nbsp; <a href="#cairolounge">صالات القاهرة والجيزة ↓</a> &nbsp;·&nbsp; <a href="#batch2">الدفعة التانية ↓</a></p>
 <div class="bar"><span class="count" id="count"></span><div class="prog"><i id="bar"></i></div></div>
 <div class="tip"><b>طريقة الاستخدام</b>اضغط «ابعت على واتساب» والرسالة بتتفتح جاهزة لكل نشاط. ضيف الصورة وبعدين اضغط إرسال من واتساب. ابعت كام رسالة في اليوم مش كلهم مرة واحدة. بعد ما تبعت اضغط «تم الإرسال».</div>
 <p class="hint" id="store"></p>
@@ -54,8 +55,14 @@ var TOP=[101, 96, 97, 98, 99, 100, 102, 18, 20, 53],byN={};D.leads.forEach(funct
 function show(){document.getElementById("store").textContent=ok?"علامات الإرسال بتتحفظ على التليفون ده في نفس المتصفح.":"المتصفح ده مش بيسمح بالحفظ. العلامات هتفضل لحد ما تقفل الصفحة."}
 function renderTop(){var h='<h2 id="start">ابدأ من هنا — أول ١٠</h2><p class="hint">دول أول ١٠ تبعتلهم. اللي جنبه ✓ رقمه متأكد على واتساب، والباقي رقمه من دليل عام فجرّبه الأول.</p><ul>',i=0;
 TOP.forEach(function(n){var l=byN[n];if(!l)return;i++;
-h+='<li class="'+(nowa[l.n]?"nowa":isDone(l.n)?"done":"")+'"><div class="top"><span class="n">'+ar(i)+'</span><div><div class="name"><bdi>'+esc(l.name)+'</bdi>'+(l.verified?' <span class="vf">✓ متأكد</span>':'')+'</div><div class="meta">'+esc(l.city)+' <span class="ph">'+esc(l.phone)+'</span>'+(l.verified?'':'<div class="note">الرقم من دليل عام — مش متأكد إنه على واتساب</div>')+'</div></div></div><div class="act">'+(nowa[l.n]?'<a class="wa off" aria-disabled="true" tabindex="-1">ابعت على واتساب</a>':'<a class="wa" href="'+esc(l.url)+'" target="_blank" rel="noopener">ابعت على واتساب</a>')+'<button class="mk" type="button" data-n="'+l.n+'" aria-pressed="'+(!!isDone(l.n))+'">'+(isDone(l.n)?"✓ تم الإرسال":"تم الإرسال؟")+'</button><button class="nw" type="button" data-n="'+l.n+'" aria-pressed="'+(!!nowa[l.n])+'">'+(nowa[l.n]?"✓ مفيش واتساب (اضغط للتراجع)":"مفيش واتساب")+'</button></div></li>'});
+h+='<li class="'+(nowa[l.n]?"nowa":isDone(l.n)?"done":"")+'"><div class="top"><span class="n">'+ar(i)+'</span><div><div class="name"><bdi>'+esc(l.name)+'</bdi>'+(l.verified?' <span class="vf">✓ متأكد</span>':'')+'</div><div class="meta">'+esc(l.kind==="lounge"?cityAr(l.city):l.city)+' <span class="ph">'+esc(l.phone)+'</span>'+(l.verified?'':'<div class="note">الرقم من دليل عام — مش متأكد إنه على واتساب</div>')+'</div></div></div><div class="act">'+(nowa[l.n]?'<a class="wa off" aria-disabled="true" tabindex="-1">ابعت على واتساب</a>':'<a class="wa" href="'+esc(l.url)+'" target="_blank" rel="noopener">ابعت على واتساب</a>')+'<button class="mk" type="button" data-n="'+l.n+'" aria-pressed="'+(!!isDone(l.n))+'">'+(isDone(l.n)?"✓ تم الإرسال":"تم الإرسال؟")+'</button><button class="nw" type="button" data-n="'+l.n+'" aria-pressed="'+(!!nowa[l.n])+'">'+(nowa[l.n]?"✓ مفيش واتساب (اضغط للتراجع)":"مفيش واتساب")+'</button></div></li>'});
 h+='</ul>';document.getElementById("top10").innerHTML=h}
+var TOP2=[24,25,63,59,17,19,61,21,67,70];
+var TOP2NOTE={24:'اسم الواتساب: El-kahf',25:'اسم الواتساب: Error Ps',63:'اسم الواتساب: VAR',59:'اسم الواتساب: Mohamed Hafez'};
+function renderTop2(){var h='<h2 id="batch2">الدفعة التانية — ١٠ صالات</h2><p class="hint">كل الأرقام دي اتأكدت إنها على واتساب النهاردة (٥ ديسمبر). نفس الرسالة، وابعت ١٠ برضه مش أكتر.</p><ul>',i=0;
+TOP2.forEach(function(n){var l=byN[n];if(!l)return;i++;var nt=TOP2NOTE[n]||'';
+h+='<li class="'+(nowa[l.n]?"nowa":isDone(l.n)?"done":"")+'"><div class="top"><span class="n">'+ar(i)+'</span><div><div class="name"><bdi>'+esc(l.name)+'</bdi> <span class="vf">✓ على واتساب</span></div><div class="meta">'+esc(l.kind==="lounge"?cityAr(l.city):l.city)+' <span class="ph">'+esc(l.phone)+'</span>'+(nt?'<div class="note">'+esc(nt)+'</div>':'')+'</div></div></div><div class="act">'+(nowa[l.n]?'<a class="wa off" aria-disabled="true" tabindex="-1">ابعت على واتساب</a>':'<a class="wa" href="'+esc(l.url)+'" target="_blank" rel="noopener">ابعت على واتساب</a>')+'<button class="mk" type="button" data-n="'+l.n+'" aria-pressed="'+(!!isDone(l.n))+'">'+(isDone(l.n)?"✓ تم الإرسال":"تم الإرسال؟")+'</button><button class="nw" type="button" data-n="'+l.n+'" aria-pressed="'+(!!nowa[l.n])+'">'+(nowa[l.n]?"✓ مفيش واتساب (اضغط للتراجع)":"مفيش واتساب")+'</button></div></li>'});
+h+='</ul>';document.getElementById("top2").innerHTML=h}
 function render(){var h="",c=0,w=0,idx=0,tot=D.leads.filter(function(l){return !l.nophone}).length;D.leads.forEach(function(l){if(l.nophone)return;if(nowa[l.n])w++;else if(done[l.n])c++});
 document.getElementById("count").textContent=ar(c)+" اتبعتوا · "+ar(w)+" مفيش واتساب · "+ar(tot-c-w)+" فاضل من "+ar(tot);
 document.getElementById("bar").style.width=(100*(c+w)/tot)+"%";
@@ -69,10 +76,11 @@ if(lg&&D.imgs.lounge2)h+='<h3 class="sub">الأجهزة: 8 أجهزة، 5 شغ�
 h+="<ul>";D.leads.filter(function(l){return l.kind===g[0]}).forEach(function(l){
 h+='<li class="'+(nowa[l.n]?"nowa":isDone(l.n)?"done":"")+'"><div class="top"><span class="n">'+ar(++idx)+'</span><div><div class="name"><bdi>'+esc(l.name)+'</bdi>'+(l.verified?' <span class="vf">✓ متأكد</span>':'')+'</div><div class="meta">'+esc((l.kind==="cairo"||l.kind==="cairolounge"||l.kind==="ryfit"||l.kind==="cairoharvest")?l.city:cityAr(l.city))+' <span class="ph">'+esc(l.phone)+'</span>'+(l.note?'<div class="note">ملاحظة: '+esc(l.note)+'</div>':'')+'</div></div></div>'+(l.nophone?'<div class="note">'+(l.kind==="cairoharvest"?'الرقم من إعلان المكان لكن مفيش تأكيد واتساب — جرب الرقم في واتساب الأول قبل ما تبعت':'من غير رقم على الصفحة')+'</div>':'<div class="act">'+(nowa[l.n]?'<a class="wa off" aria-disabled="true" tabindex="-1">ابعت على واتساب</a>':'<a class="wa" href="'+esc(l.url)+'" target="_blank" rel="noopener">ابعت على واتساب</a>')+'<button class="mk" type="button" data-n="'+l.n+'" aria-pressed="'+(!!isDone(l.n))+'">'+(isDone(l.n)?"✓ تم الإرسال":"تم الإرسال؟")+'</button><button class="nw" type="button" data-n="'+l.n+'" aria-pressed="'+(!!nowa[l.n])+'">'+(nowa[l.n]?"✓ مفيش واتساب (اضغط للتراجع)":"مفيش واتساب")+'</button></div>')+'</li>'});
 h+="</ul>";if(g[0]==="clinic"&&D.imgs.cal)h+='<h3 class="sub">شاشة التقويم</h3><div class="img sm"><img data-zoom="1" src="'+D.imgs.cal+'" alt=""></div><p class="hint">اضغط على الصورة واستمر لحفظها، وبعدين ضيفها في المحادثة. اضغط عليها مرة لفتحها بالحجم الكبير.</p>'});
-document.getElementById("app").innerHTML=h;renderTop()}
+document.getElementById("app").innerHTML=h;renderTop();renderTop2()}
 function onClick(e){var z=e.target.closest("img[data-zoom]");if(z){var d=document.createElement("div");d.className="lb";d.innerHTML='<button type="button">إغلاق</button><img src="'+z.src+'" alt="">';d.addEventListener("click",function(){d.remove()});document.body.appendChild(d);return}var q=e.target.closest("button.nw");if(q){var m=q.getAttribute("data-n");if(nowa[m])delete nowa[m];else{nowa[m]=1;done[m]=0}save();render();return}var b=e.target.closest("button.mk");if(!b)return;var n=b.getAttribute("data-n");if(nowa[n]){delete nowa[n];done[n]=1}else done[n]=done[n]?0:1;save();render()}
 document.getElementById("app").addEventListener("click",onClick);
 document.getElementById("top10").addEventListener("click",onClick);
+document.getElementById("top2").addEventListener("click",onClick);
 document.getElementById("reset").addEventListener("click",function(){if(window.confirm("مسح كل علامات الإرسال؟")){done={};D.leads.forEach(function(l){done[l.n]=0});save();render()}});
 show();render();
 </script></body></html>
